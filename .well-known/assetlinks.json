@@ -5,6 +5,9 @@
       "namespace": "android_app",
       "package_name": "io.github.zerogravitymeat.clocktopuscube",
       "sha256_cert_fingerprints": [
+        "39:C4:25:B8:AF:C2:0C:33:5A:2F:98:E2:9F:FB:5D:06:81:6B:DD:B6:9A:10:6E:46:76:16:CD:AD:6E:75:01:72",
+        "F6:31:FB:4B:93:4A:36:7C:E3:A5:D6:A9:5C:23:F2:A7:97:1A:FA:C1:DA:22:54:65:DC:B4:CA:9D:DD:0A:26:61",
+        "91:A7:C0:ED:4F:F2:F6:3D:0F:3A:D7:34:3D:B9:F5:99:4A:AB:3D:40:0B:19:6B:11:5E:87:5F:A9:32:6A:EF:A3",
         "03:75:C3:C8:8A:F9:D4:34:10:36:1B:90:1B:1D:1A:2E:58:F3:B9:02:21:38:9E:85:7D:CB:5C:E9:22:18:D8:AD",
         "AB:ED:6B:49:47:D1:45:E5:69:AC:AF:B3:12:EA:26:A7:44:53:44:1C:4E:24:9A:B1:76:AE:8C:3F:09:53:79:5D"
       ]
