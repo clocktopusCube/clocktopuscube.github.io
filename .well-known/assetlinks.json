@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.zerogravitymeat.clocktopuscube",
+      "sha256_cert_fingerprints": [
+        "03:75:C3:C8:8A:F9:D4:34:10:36:1B:90:1B:1D:1A:2E:58:F3:B9:02:21:38:9E:85:7D:CB:5C:E9:22:18:D8:AD",
+        "AB:ED:6B:49:47:D1:45:E5:69:AC:AF:B3:12:EA:26:A7:44:53:44:1C:4E:24:9A:B1:76:AE:8C:3F:09:53:79:5D"
+      ]
+    }
+  }
+]

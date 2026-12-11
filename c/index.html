@@ -327,7 +327,8 @@
     $('view').hidden = true; $('fail').hidden = true;
     ['scrambles', 'entries'].forEach(function (id) { $(id).textContent = ''; });
     var payload = location.hash.slice(1);
-    if (!payload || !/^[A-Za-z0-9_-]+$/.test(payload)) {
+    // 앱과 같은 길이 제한 (Challenge.maxPayloadLength): 일부러 만든 긴 링크를 풀지 않는다
+    if (!payload || payload.length > 8000 || !/^[A-Za-z0-9_-]+$/.test(payload)) {
       fail(t.broken, t.brokenText); return;
     }
     decode(payload).then(function (c) {
