@@ -47,7 +47,7 @@
     <div class="meta" id="meta"></div>
     <a class="btn primary" id="open" href="#"></a>
     <a class="btn secondary" id="get" href="https://play.google.com/store/apps/details?id=io.github.zerogravitymeat.clocktopuscube"></a>
-    <div class="card"><h2 id="scrTitle"></h2><div id="scrambles"></div></div>
+    <div class="card" id="scrCard"><h2 id="scrTitle"></h2><div id="scrambles"></div></div>
     <div class="card"><h2 id="resTitle"></h2><div id="entries"></div>
       <button class="btn secondary" id="reveal" hidden></button></div>
     <p class="muted" id="note"></p>
@@ -58,12 +58,12 @@
 (function () {
   'use strict';
   var T = {
-    ko: { title:'{name}님의 {puzzle} 도전장', single:'단일', ao5:'5회 평균', insp:'미리보기 {s}초', noInsp:'미리보기 없음', open:'앱에서 열기', get:'Google Play에서 받기', scr:'스크램블', res:'기록', copy:'복사', copied:'복사됨', hidden:'가린 기록', reveal:'기록 보기', note:'다른 타이머로 풀어도 좋아요. 이 페이지는 링크 안의 내용을 어디에도 보내지 않아요.', broken:'도전장 링크를 읽을 수 없어요', brokenText:'링크가 잘리지 않았는지 확인해 주세요.', newer:'이 도전장은 새 버전 앱에서 만들어졌어요', newerText:'앱을 업데이트한 뒤 열어 주세요.', avg:'평균', smart:'스마트', manual:'직접 입력' },
-    en: { title:"{name}'s {puzzle} challenge", single:'Single', ao5:'Average of 5', insp:'{s}s inspection', noInsp:'No inspection', open:'Open in the app', get:'Get it on Google Play', scr:'Scrambles', res:'Times', copy:'Copy', copied:'Copied', hidden:'Hidden', reveal:'Show times', note:'Feel free to use any timer. This page never sends the link contents anywhere.', broken:"Can't read this challenge link", brokenText:"Check that the link wasn't cut off.", newer:'This challenge was made with a newer app', newerText:'Update the app, then open it again.', avg:'avg', smart:'Smart', manual:'Typed' },
-    es: { title:'Desafío de {puzzle} de {name}', single:'Single', ao5:'Media de 5', insp:'Inspección {s} s', noInsp:'Sin inspección', open:'Abrir en la app', get:'Disponible en Google Play', scr:'Mezclas', res:'Tiempos', copy:'Copiar', copied:'Copiado', hidden:'Oculto', reveal:'Ver tiempos', note:'Puedes usar cualquier temporizador. Esta página no envía el contenido del enlace a ningún sitio.', broken:'No se puede leer el enlace del desafío', brokenText:'Comprueba que no esté cortado.', newer:'Este desafío se creó con una versión más nueva', newerText:'Actualiza la app y ábrelo de nuevo.', avg:'media', smart:'Smart', manual:'Manual' },
-    de: { title:'{puzzle}-Herausforderung von {name}', single:'Single', ao5:'Average of 5', insp:'{s} s Inspektion', noInsp:'Keine Inspektion', open:'In der App öffnen', get:'Jetzt bei Google Play', scr:'Scrambles', res:'Zeiten', copy:'Kopieren', copied:'Kopiert', hidden:'Verborgen', reveal:'Zeiten anzeigen', note:'Du kannst jeden Timer benutzen. Diese Seite sendet den Inhalt des Links nirgendwohin.', broken:'Der Link kann nicht gelesen werden', brokenText:'Prüfe, ob er vollständig ist.', newer:'Diese Herausforderung stammt aus einer neueren App', newerText:'Aktualisiere die App und öffne sie erneut.', avg:'Ø', smart:'Smart', manual:'Manuell' },
-    pt: { title:'Desafio de {puzzle} de {name}', single:'Single', ao5:'Média de 5', insp:'Inspeção {s}s', noInsp:'Sem inspeção', open:'Abrir no app', get:'Disponível no Google Play', scr:'Embaralhamentos', res:'Tempos', copy:'Copiar', copied:'Copiado', hidden:'Oculto', reveal:'Ver tempos', note:'Use qualquer timer. Esta página não envia o conteúdo do link para lugar nenhum.', broken:'Não foi possível ler o link do desafio', brokenText:'Verifique se ele não foi cortado.', newer:'Este desafio foi criado em um app mais novo', newerText:'Atualize o app e abra de novo.', avg:'média', smart:'Smart', manual:'Manual' },
-    ja: { title:'{name}さんの{puzzle}チャレンジ', single:'単発', ao5:'5回平均', insp:'インスペクション{s}秒', noInsp:'インスペクションなし', open:'アプリで開く', get:'Google Play で手に入れよう', scr:'スクランブル', res:'記録', copy:'コピー', copied:'コピーしました', hidden:'非表示', reveal:'記録を見る', note:'ほかのタイマーで解いてもかまいません。このページはリンクの内容をどこにも送りません。', broken:'チャレンジのリンクを読めません', brokenText:'リンクが途中で切れていないか確認してください。', newer:'このチャレンジは新しいアプリで作られました', newerText:'アプリを更新してから開いてください。', avg:'平均', smart:'スマート', manual:'手入力' }
+    ko: { title:'{name}님의 {puzzle} 도전장', single:'단일', ao5:'5회 평균', insp:'미리보기 {s}초', noInsp:'미리보기 없음', open:'앱에서 열기', get:'Google Play에서 받기', scr:'스크램블', res:'기록', copy:'복사', copied:'복사됨', hidden:'가린 기록', reveal:'기록 보기', note:'다른 타이머로 풀어도 좋아요. 이 페이지는 링크 안의 내용을 어디에도 보내지 않아요.', broken:'도전장 링크를 읽을 수 없어요', brokenText:'링크가 잘리지 않았는지 확인해 주세요.', newer:'이 도전장은 새 버전 앱에서 만들어졌어요', newerText:'앱을 업데이트한 뒤 열어 주세요.', avg:'평균', smart:'스마트', manual:'직접 입력', replyTitle:"{name}님의 {puzzle} 도전장 답장", replyNote:"답장 링크예요. 도전장을 보낸 사람이 [앱에서 열기]를 누르면 결과에 더해져요. 도전하려면 처음 받은 도전장 링크가 필요해요." },
+    en: { title:"{name}'s {puzzle} challenge", single:'Single', ao5:'Average of 5', insp:'{s}s inspection', noInsp:'No inspection', open:'Open in the app', get:'Get it on Google Play', scr:'Scrambles', res:'Times', copy:'Copy', copied:'Copied', hidden:'Hidden', reveal:'Show times', note:'Feel free to use any timer. This page never sends the link contents anywhere.', broken:"Can't read this challenge link", brokenText:"Check that the link wasn't cut off.", newer:'This challenge was made with a newer app', newerText:'Update the app, then open it again.', avg:'avg', smart:'Smart', manual:'Typed', replyTitle:"{name}'s reply to a {puzzle} challenge", replyNote:"This is a reply. When the challenge sender taps “Open in the app”, it's added to their results. To take the challenge yourself, you need the original challenge link." },
+    es: { title:'Desafío de {puzzle} de {name}', single:'Single', ao5:'Media de 5', insp:'Inspección {s} s', noInsp:'Sin inspección', open:'Abrir en la app', get:'Disponible en Google Play', scr:'Mezclas', res:'Tiempos', copy:'Copiar', copied:'Copiado', hidden:'Oculto', reveal:'Ver tiempos', note:'Puedes usar cualquier temporizador. Esta página no envía el contenido del enlace a ningún sitio.', broken:'No se puede leer el enlace del desafío', brokenText:'Comprueba que no esté cortado.', newer:'Este desafío se creó con una versión más nueva', newerText:'Actualiza la app y ábrelo de nuevo.', avg:'media', smart:'Smart', manual:'Manual', replyTitle:"Respuesta de {name} a un desafío de {puzzle}", replyNote:"Es una respuesta. Cuando quien envió el desafío toca «Abrir en la app», se suma a sus resultados. Para aceptar el desafío necesitas el enlace original." },
+    de: { title:'{puzzle}-Herausforderung von {name}', single:'Single', ao5:'Average of 5', insp:'{s} s Inspektion', noInsp:'Keine Inspektion', open:'In der App öffnen', get:'Jetzt bei Google Play', scr:'Scrambles', res:'Zeiten', copy:'Kopieren', copied:'Kopiert', hidden:'Verborgen', reveal:'Zeiten anzeigen', note:'Du kannst jeden Timer benutzen. Diese Seite sendet den Inhalt des Links nirgendwohin.', broken:'Der Link kann nicht gelesen werden', brokenText:'Prüfe, ob er vollständig ist.', newer:'Diese Herausforderung stammt aus einer neueren App', newerText:'Aktualisiere die App und öffne sie erneut.', avg:'Ø', smart:'Smart', manual:'Manuell', replyTitle:"Antwort von {name} auf eine {puzzle}-Herausforderung", replyNote:"Das ist eine Antwort. Tippt der Absender auf „In der App öffnen“, kommt sie zu seinen Ergebnissen. Zum Antreten brauchst du den ursprünglichen Link." },
+    pt: { title:'Desafio de {puzzle} de {name}', single:'Single', ao5:'Média de 5', insp:'Inspeção {s}s', noInsp:'Sem inspeção', open:'Abrir no app', get:'Disponível no Google Play', scr:'Embaralhamentos', res:'Tempos', copy:'Copiar', copied:'Copiado', hidden:'Oculto', reveal:'Ver tempos', note:'Use qualquer timer. Esta página não envia o conteúdo do link para lugar nenhum.', broken:'Não foi possível ler o link do desafio', brokenText:'Verifique se ele não foi cortado.', newer:'Este desafio foi criado em um app mais novo', newerText:'Atualize o app e abra de novo.', avg:'média', smart:'Smart', manual:'Manual', replyTitle:"Resposta de {name} a um desafio de {puzzle}", replyNote:"É uma resposta. Quando quem enviou o desafio toca em “Abrir no app”, ela entra nos resultados. Para aceitar o desafio, você precisa do link original." },
+    ja: { title:'{name}さんの{puzzle}チャレンジ', single:'単発', ao5:'5回平均', insp:'インスペクション{s}秒', noInsp:'インスペクションなし', open:'アプリで開く', get:'Google Play で手に入れよう', scr:'スクランブル', res:'記録', copy:'コピー', copied:'コピーしました', hidden:'非表示', reveal:'記録を見る', note:'ほかのタイマーで解いてもかまいません。このページはリンクの内容をどこにも送りません。', broken:'チャレンジのリンクを読めません', brokenText:'リンクが途中で切れていないか確認してください。', newer:'このチャレンジは新しいアプリで作られました', newerText:'アプリを更新してから開いてください。', avg:'平均', smart:'スマート', manual:'手入力', replyTitle:"{name}さんの{puzzle}チャレンジへの返信", replyNote:"返信のリンクです。チャレンジを送った人が「アプリで開く」を押すと結果に加わります。挑戦するには最初のチャレンジのリンクが必要です。" }
   };
   var PUZZLES = { '222':'2x2', '333':'3x3', '444':'4x4', '555':'5x5', '666':'6x6', '777':'7x7', pyram:'Pyraminx', skewb:'Skewb', minx:'Megaminx', sq1:'Square-1', fto:'FTO', clock:'Clock' };
   var VERSION = 1;
@@ -103,11 +103,140 @@
     $('failTitle').textContent = title; $('failText').textContent = text; $('fail').hidden = false;
   }
 
-  function decode(payload) {
+  // ── 링크 읽기. v2(비트로 꽉 채움)와 v1(JSON → deflate). 앱 lib/engine/challenge_codec.dart와 같다 ──
+  var CODEC_PUZZLES = ['222', '333', '444', '555', '666', '777', 'pyram', 'skewb', 'minx', 'sq1', 'fto', 'clock'];
+  var CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+  var SOURCES = [null, 'screen', 'smart', 'manual'];
+
+  function turns(faces, mods) {
+    var out = [];
+    faces.forEach(function (f) { mods.forEach(function (m) { out.push(f + m); }); });
+    return out;
+  }
+  // 종목 기호 표. 순서가 링크 형식이다 (앱과 같아야 한다)
+  function vocab(p) {
+    var faces = ['U', 'D', 'L', 'R', 'F', 'B'], mods = ['', "'", '2'];
+    function cube(n) {
+      var out = turns(faces, mods);
+      if (n >= 4) out = out.concat(turns(faces.map(function (f) { return f + 'w'; }), mods));
+      if (n >= 6) out = out.concat(turns(faces.map(function (f) { return '3' + f + 'w'; }), mods));
+      return out;
+    }
+    switch (p) {
+      case '222': return cube(2);
+      case '333': return cube(3);
+      case '444': return cube(4);
+      case '555': return cube(5);
+      case '666': return cube(6);
+      case '777': return cube(7);
+      case 'pyram': return turns(['U', 'L', 'R', 'B', 'u', 'l', 'r', 'b'], ['', "'"]);
+      case 'skewb': return turns(['U', 'L', 'R', 'B'], ['', "'"]);
+      case 'minx': return ['R++', 'R--', 'D++', 'D--', 'U', "U'"];
+      case 'sq1':
+        var sq = ['/'];
+        for (var a = -5; a <= 6; a++) for (var b = -5; b <= 6; b++) sq.push('(' + a + ',' + b + ')');
+        return sq;
+      case 'fto': return turns(['U', 'L', 'F', 'R', 'B', 'D', 'BL', 'BR'], ['', "'"]);
+      case 'clock':
+        var ks = [], out = [];
+        for (var i = 0; i <= 6; i++) ks.push(i + '+');
+        for (var j = 1; j <= 5; j++) ks.push(j + '-');
+        ['UR', 'DR', 'DL', 'UL', 'U', 'R', 'D', 'L', 'ALL'].forEach(function (pin) {
+          ks.forEach(function (k) { out.push(pin + k); });
+        });
+        out.push('y2');
+        return out;
+    }
+    return null;
+  }
+  function bitsFor(n) { var b = 1; while ((1 << b) < n) b++; return b; }
+
+  function bytesOf(payload) {
     var b64 = payload.replace(/-/g, '+').replace(/_/g, '/');
     while (b64.length % 4) b64 += '=';
     var bin = atob(b64), bytes = new Uint8Array(bin.length);
     for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return bytes;
+  }
+
+  // 첫 바이트 아래 3비트가 110(BTYPE=11, deflate가 쓸 수 없는 값)이면 비트 형식. 그 버전 (아니면 0).
+  // 8 이상은 아무 글자나 넣은 링크로 본다 (앱과 같다)
+  function binaryVersion(bytes) {
+    if (!bytes.length || (bytes[0] & 0x07) !== 0x06) return 0;
+    var v = bytes[0] >> 3;
+    return v <= 7 ? v : 0;
+  }
+
+  function decodeV2(bytes) {
+    var pos = 0;
+    function read(n) {
+      var v = 0;
+      for (var i = 0; i < n; i++) {
+        var byte = pos >> 3;
+        if (byte >= bytes.length) throw new Error('end');
+        v = v * 2 + ((bytes[byte] >> (7 - (pos & 7))) & 1);
+        pos++;
+      }
+      return v;
+    }
+    function token(lengthBits) {
+      var n = read(lengthBits), s = '';
+      for (var i = 0; i < n; i++) {
+        var c = read(6);
+        if (c >= CHARS.length) throw new Error('char');
+        s += CHARS[c];
+      }
+      return s;
+    }
+    function utf8(n) {
+      var b = new Uint8Array(n);
+      for (var i = 0; i < n; i++) b[i] = read(8);
+      return new TextDecoder('utf-8', { fatal: true }).decode(b);
+    }
+    read(8);
+    var reply = read(1) === 1;
+    var id = token(5);
+    var p = CODEC_PUZZLES[read(4)];
+    if (!p) throw new Error('puzzle');
+    var f = read(1) === 1 ? 'ao5' : 'single';
+    var n = f === 'ao5' ? 5 : 1;
+    var c = { v: 1, id: id, p: p, f: f, insp: 0, hide: false, s: [], r: [], reply: reply };
+    if (!reply) {
+      c.insp = read(6);
+      c.hide = read(1) === 1;
+      var table = vocab(p), bits = bitsFor(table.length);
+      for (var i = 0; i < n; i++) {
+        if (read(1) === 0) {
+          var count = read(8), toks = [];
+          for (var k = 0; k < count; k++) {
+            var t = read(bits);
+            if (t >= table.length) throw new Error('token');
+            toks.push(table[t]);
+          }
+          c.s.push(toks.join(' '));
+        } else {
+          c.s.push(utf8(read(11)));
+        }
+      }
+    }
+    var people = read(4);
+    for (var e = 0; e < people; e++) {
+      var uid = token(4), name = utf8(read(7)), src = SOURCES[read(2)], times = [];
+      for (var r = 0; r < n; r++) times.push([read(23), read(2)]);
+      c.r.push({ n: name, u: uid, src: src, t: times });
+    }
+    // 남은 것은 바이트 맞춤용 0비트뿐이어야 한다
+    if (bytes.length * 8 - pos >= 8) throw new Error('trailing');
+    while (pos < bytes.length * 8) if (read(1) !== 0) throw new Error('trailing');
+    return c;
+  }
+
+  // { v, id, p, f, insp, hide, s, r, reply } (v가 VERSION보다 크면 새 앱 안내)
+  function decode(payload) {
+    var bytes = bytesOf(payload);
+    var bv = binaryVersion(bytes);
+    if (bv > 2) return Promise.resolve({ v: VERSION + 1 });
+    if (bv === 2) return Promise.resolve(decodeV2(bytes));
     var stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
     return new Response(stream).text().then(JSON.parse);
   }
@@ -117,7 +246,8 @@
     if (c.v > VERSION) return true;
     var n = { single: 1, ao5: 5 }[c.f];
     if (!PUZZLES[c.p] || !n) return false;
-    if (!Array.isArray(c.s) || c.s.length !== n) return false;
+    // 답장은 스크램블 없이 참가자만 (앱 docs/13 3.1절)
+    if (!Array.isArray(c.s) || c.s.length !== (c.reply ? 0 : n)) return false;
     if (!Array.isArray(c.r) || !c.r.length || c.r.length > 8) return false;
     return c.r.every(function (e) {
       return e && typeof e.n === 'string' && Array.isArray(e.t) && e.t.length === n &&
@@ -128,14 +258,17 @@
   function render(c, payload) {
     var puzzle = PUZZLES[c.p];
     var host = c.r[0];
-    document.title = fill(t.title, { name: host.n, puzzle: puzzle });
+    document.title = fill(c.reply ? t.replyTitle : t.title, { name: host.n, puzzle: puzzle });
     $('title').textContent = document.title;
-    $('meta').textContent = [c.f === 'ao5' ? t.ao5 : t.single, c.insp > 0 ? fill(t.insp, { s: c.insp }) : t.noInsp].join(' · ');
+    var fmtLabel = c.f === 'ao5' ? t.ao5 : t.single;
+    // 답장에는 미리보기 규칙이 없다
+    $('meta').textContent = c.reply ? fmtLabel : [fmtLabel, c.insp > 0 ? fill(t.insp, { s: c.insp }) : t.noInsp].join(' · ');
     $('open').textContent = t.open;
     $('get').textContent = t.get;
     $('scrTitle').textContent = t.scr;
     $('resTitle').textContent = t.res;
-    $('note').textContent = t.note;
+    $('note').textContent = c.reply ? t.replyNote : t.note;
+    $('scrCard').hidden = !!c.reply;
 
     var android = /Android/i.test(navigator.userAgent);
     $('open').href = android
@@ -156,7 +289,7 @@
       row.append(no, code, btn); list.appendChild(row);
     });
 
-    var shown = !c.hide;
+    var shown = !c.hide || !!c.reply;
     function entries() {
       var box = $('entries'); box.textContent = '';
       var rows = c.r.map(function (e) { return { e: e, r: result(e, c.f) }; });
@@ -194,7 +327,7 @@
     $('view').hidden = true; $('fail').hidden = true;
     ['scrambles', 'entries'].forEach(function (id) { $(id).textContent = ''; });
     var payload = location.hash.slice(1);
-    if (!payload || !/^[A-Za-z0-9_-]+$/.test(payload) || typeof DecompressionStream === 'undefined') {
+    if (!payload || !/^[A-Za-z0-9_-]+$/.test(payload)) {
       fail(t.broken, t.brokenText); return;
     }
     decode(payload).then(function (c) {
